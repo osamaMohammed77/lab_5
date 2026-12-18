@@ -1,0 +1,1 @@
+<?php require 'db.php';auth(true);$editing=true;$id=(int)($_GET['id']??0);$s=$db->prepare('SELECT * FROM products WHERE id=?');$s->bind_param('i',$id);$s->execute();$p=$s->get_result()->fetch_assoc();if(!$p){http_response_code(404);exit('المنتج غير موجود');}require 'product_form.php';

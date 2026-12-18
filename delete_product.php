@@ -1,0 +1,1 @@
+<?php require 'db.php';auth(true);if($_SERVER['REQUEST_METHOD']!=='POST'){http_response_code(405);exit;}check();$id=(int)($_POST['id']??0);$s=$db->prepare('DELETE FROM products WHERE id=?');$s->bind_param('i',$id);$s->execute();go('products.php');

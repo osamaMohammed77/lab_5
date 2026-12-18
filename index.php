@@ -1,0 +1,3 @@
+<?php require 'db.php';
+$error='';if($_SERVER['REQUEST_METHOD']==='POST'){check();$s=$db->prepare('SELECT id,password,role FROM users WHERE username=?');$s->bind_param('s',$_POST['username']);$s->execute();$u=$s->get_result()->fetch_assoc();if($u && password_verify($_POST['password'],$u['password'])){session_regenerate_id(true);$_SESSION['role']=$u['role'];$_SESSION['id']=$u['id'];go($u['role']==='admin'?'dashboard.php':'shop.php');}$error='اسم المستخدم أو كلمة السر غير صحيحة';}headpage('تسجيل الدخول'); ?>
+<p class="error"><?=e($error)?></p><form method="post"><?php csrf();?><label>اسم المستخدم<input name="username" required></label><label>كلمة السر<input type="password" name="password" required></label><button>دخول</button></form><?php foot();?>
